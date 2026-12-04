@@ -41,11 +41,12 @@ function fracturePieces(origin: Point) {
     if (end <= start) end += 400;
     const boundary: Point[] = [];
     for (let marker = Math.floor(start / 100) * 100 + 100; marker < end; marker += 100) {
-      boundary.push(corners[(marker / 100 - 1) % 4]);
+      const cornerIndex = ((Math.round(marker / 100) - 1) % corners.length + corners.length) % corners.length;
+      boundary.push(corners[cornerIndex]);
     }
     return [
       { points: [origin, ray.middle, next.middle], dx: ray.dx * 18, dy: 35 + index % 3 * 17, spin: (index % 2 ? 1 : -1) * (25 + index * 3), delay: index * 15 },
-      { points: [ray.middle, ray.edge, ...boundary, next.edge, next.middle], dx: ray.dx * 38, dy: 58 + index % 4 * 19, spin: (index % 2 ? -1 : 1) * (35 + index * 4), delay: 70 + index * 20 },
+      { points: [ray.middle, ray.edge, ...boundary, next.edge, next.middle].filter((point): point is Point => Boolean(point)), dx: ray.dx * 38, dy: 58 + index % 4 * 19, spin: (index % 2 ? -1 : 1) * (35 + index * 4), delay: 70 + index * 20 },
     ];
   });
 }
